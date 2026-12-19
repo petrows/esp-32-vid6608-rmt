@@ -45,6 +45,9 @@ jobs:
             ccache -s
         env:
           IDF_TARGET: ${{ matrix.target }}
+          # Examples have no managed dependencies. The component manager tries to create
+          # /opt/esp/root_managed_components, which is not writable for the non-root CI user
+          IDF_COMPONENT_MANAGER: "0"
           IDF_CCACHE_ENABLE: "1"
           CCACHE_DIR: ${{ github.workspace }}/.cache/ccache
           TERM: xterm-256color
